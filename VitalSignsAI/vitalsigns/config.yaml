@@ -1,0 +1,39 @@
+# ============================================================
+# VitalSignsAI V2 — Configuration
+# Linear Regression for Patient Risk Prediction
+# University Medical Center Ho Chi Minh City (UMC HCMC)
+# ============================================================
+
+project:
+  name: "VitalSignsAI-V2"
+  version: "2.0.0"
+  description: "Patient risk prediction using Linear Regression on Kaggle vital signs data"
+
+data:
+  kaggle_url: "https://www.kaggle.com/datasets/nasirayub2/human-vital-sign-dataset"
+  kaggle_alt_url: "https://www.kaggle.com/datasets/engrarri21/human-vital-signs"
+  synthetic_samples: 3000
+  test_ratio: 0.2
+  random_seed: 42
+
+models:
+  simple_lr:
+    description: "Single best feature → target"
+  multiple_lr:
+    description: "All features, Normal Equation"
+  polynomial:
+    degree: 2
+    interaction_only: false
+  ridge:
+    alpha: 1.0
+  lasso:
+    alpha: 0.01
+    max_iter: 10000
+  elasticnet:
+    alpha: 0.01
+    l1_ratio: 0.5
+    max_iter: 10000
+
+evaluation:
+  metrics: [r2, adjusted_r2, mae, rmse, mse]
+  cv_folds: 5
